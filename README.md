@@ -1,34 +1,27 @@
 # ETTS Vehicle Tracking & Fleet Management
 
-A PHP, MySQL, HTML, CSS and JavaScript starter application for Eagle Tech and Trading Solutions (PVT) LTD.
+A responsive vehicle and fleet dashboard starter for **Eagle Tech and Trading Solutions (Pvt) Ltd.** Built with PHP, HTML, CSS, JavaScript, MySQL, Leaflet and OpenStreetMap. Includes ETTS logo artwork at `assets/img/logo.svg`.
 
-## Features
-- Responsive fleet dashboard and vehicle status overview
-- Live map using Leaflet and OpenStreetMap
-- Vehicle list with search and status filters
-- PHP/MySQL API endpoint for GPS device location updates
-- Session-based administrator login and password hashing
-- SQL schema and setup instructions
+## Included
+- Fleet overview with vehicle status cards
+- Karachi sample vehicle map using Leaflet / OpenStreetMap
+- Vehicle list, search and status filtering
+- CSV report export
+- Add-vehicle demo form
+- PHP JSON endpoint and PDO database helper
+- MySQL schema for users, vehicles, trips and GPS positions
 
-## Requirements
-- PHP 8.1+ with PDO MySQL
-- MySQL 8.0+ or MariaDB 10.5+
-- Apache/Nginx hosting with HTTPS
+## Hosting setup
+1. Use PHP 8.1+ with PDO MySQL and MySQL/MariaDB.
+2. Upload the project contents to your hosting account's `public_html` (or the domain document root).
+3. Create a MySQL database and import `database.sql` using phpMyAdmin.
+4. Copy `api/config.php` to `api/config.local.php` and enter the database credentials. The local file is excluded by `.gitignore`; do not publish production passwords.
+5. Open the domain over HTTPS.
 
-## Installation
-1. Upload the project files to your hosting document root.
-2. Create a MySQL database and import `database/schema.sql`.
-3. Copy `config/config.example.php` to `config/config.php` and set database credentials and a long random GPS API key.
-4. Set the `APP_URL` and timezone in the config.
-5. Create an administrator using the one-time CLI command described in `README.md` (see Admin account section).
-6. Point your GPS tracker/server integration to `api/location.php` using the `X-API-Key` header.
-7. Serve the site over HTTPS and restrict access to the config directory.
+## Important
+The dashboard currently displays sample data from `assets/js/app.js`. The PHP vehicles endpoint is a starter API and is not yet connected to the dashboard UI. The map markers are illustrative Karachi coordinates, not live GPS tracking.
 
-## Admin account
-Generate a password hash with `php -r "echo password_hash('YOUR-STRONG-PASSWORD', PASSWORD_DEFAULT), PHP_EOL;"` and insert a user:
-`INSERT INTO users (name,email,password_hash,role) VALUES ('Administrator','admin@example.com','PASTE_HASH_HERE','admin');`
+To enable real-time tracking, configure the GPS devices and their server/listener, authenticate device messages, map each device IMEI to a vehicle, store incoming coordinates in MySQL, and connect the frontend to the API or a secure real-time update service.
 
-## GPS payload
-Send a POST request to `/api/location.php` with JSON: `{"imei":"356000000000001","latitude":24.8607,"longitude":67.0011,"speed":42,"ignition":true}` and header `X-API-Key: YOUR_CONFIGURED_KEY`.
-
-This repository provides the application foundation. GPS hardware must be configured to send compatible location updates; demo vehicles are clearly marked and are not real-time device data.
+## Production security
+Before public launch, add login/session handling, role-based access control, CSRF protection, input validation, API authentication, rate limiting, audit logs, secure secrets management, backups and location-data retention controls.
